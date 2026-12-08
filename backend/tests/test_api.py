@@ -17,7 +17,7 @@ async def test_auth_and_channel_crud(client):
     assert bad_login.status_code == 401
 
     # 2. Login with correct password
-    login_resp = await client.post("/api/auth/login", json={"username": "admin", "password": "AdminPass123!"})
+    login_resp = await client.post("/api/auth/login", json={"username": "admin", "password": "tylko-do-testow-1"})
     assert login_resp.status_code == 200
     token_data = login_resp.json()
     access_token = token_data["access_token"]

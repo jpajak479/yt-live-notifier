@@ -27,7 +27,7 @@ async def test_db(test_engine):
         # Seed test admin
         admin = User(
             username="admin",
-            password_hash=get_password_hash("AdminPass123!"),
+            password_hash=get_password_hash("tylko-do-testow-1"),
             created_at=utcnow(),
             updated_at=utcnow()
         )

@@ -57,7 +57,8 @@ export ROOT_PATH= ADMIN_PASSWORD='ustaw-wlasne-haslo'
 
 ## Testy
 ```bash
-cd backend && .venv/bin/python -m pytest
+cd backend && .venv/bin/python -m pytest    # API, wykrywanie, powiadomienia, serwowanie plików
+cd frontend && npm test                      # czasy i odmiana, statusy, pulpit
 ```
 
 ## Ograniczenia
