@@ -1,0 +1,24 @@
+# ==============================================================================
+# Caddyfile - Konfiguracja domeny z automatycznym HTTPS (Let's Encrypt)
+# ==============================================================================
+# Zastąp 'twoja-domena.pl' swoją właściwą domeną wskazaną w rekordach DNS A na IP Twojego VPS.
+
+{$DOMAIN:localhost} {
+    # Automatyczne przekierowanie HTTP -> HTTPS
+    encode gzip zstd
+
+    # Obsługa statycznych plików i reverse proxy do aplikacji
+    reverse_proxy 127.0.0.1:8088 {
+        header_up Host {host}
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+
+    # Logi dostępu
+    log {
+        output file /var/log/caddy/yt-notifier.log {
+            roll_size 10MB
+            roll_keep 5
+        }
+    }
+}

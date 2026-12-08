@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+*.db
+*.sql
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+dist/
+backend/static/

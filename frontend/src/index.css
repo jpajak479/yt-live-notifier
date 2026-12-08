@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-canvas text-ink text-[15px] leading-normal;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1, h2, h3 {
+    @apply font-medium tracking-title;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: #ffd0c4;
+  }
+  :focus-visible {
+    outline: 2px solid #15161a;
+    outline-offset: 2px;
+  }
+  .on-ink :focus-visible {
+    outline-color: #ffffff;
+  }
+}
+
+@layer components {
+  /* Przyciski: kapsuły; główna akcja grafitowa, czerwień tylko dla „na żywo”. */
+  .btn {
+    @apply inline-flex h-11 select-none items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-sm font-medium transition
+      active:scale-[.98] disabled:pointer-events-none disabled:opacity-45 md:h-10;
+  }
+  .btn-sm {
+    @apply h-9 px-3.5 text-[13px] md:h-8;
+  }
+  .btn-primary {
+    @apply bg-ink text-white hover:bg-[#2b2d35];
+  }
+  .btn-secondary {
+    @apply bg-surface text-ink shadow-[inset_0_0_0_1px_#8b8fa0] hover:bg-sunken;
+  }
+  .btn-ghost {
+    @apply text-muted hover:bg-ink/5 hover:text-ink;
+  }
+  .btn-danger {
+    @apply bg-err-ink text-white hover:bg-[#9a1c23];
+  }
+  .icon-btn {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted transition
+      hover:bg-ink/[.06] hover:text-ink active:scale-95 disabled:pointer-events-none disabled:opacity-40 md:h-9 md:w-9;
+  }
+
+  /* Pola formularzy: zawsze na białej powierzchni (obramowanie ma wtedy kontrast 3,2:1). */
+  .field {
+    @apply h-11 w-full rounded-xl bg-surface px-3.5 text-[15px] text-ink shadow-[inset_0_0_0_1px_#8b8fa0] outline-none transition
+      placeholder:text-muted/80 hover:shadow-[inset_0_0_0_1px_#15161a]
+      focus-visible:shadow-[inset_0_0_0_2px_#15161a] focus-visible:outline-none
+      disabled:bg-sunken disabled:text-muted aria-[invalid=true]:shadow-[inset_0_0_0_2px_#b4232b];
+  }
+  .label {
+    @apply block text-sm font-medium text-ink;
+  }
+  .hint {
+    @apply mt-1.5 block text-[13px] leading-relaxed text-muted;
+  }
+  .panel {
+    @apply rounded-panel bg-surface shadow-lift;
+  }
+  .page-title {
+    @apply text-[32px] font-medium leading-[1.05] tracking-display md:text-[40px];
+  }
+  .section-title {
+    @apply text-lg font-medium tracking-title text-ink;
+  }
+  .kicker {
+    @apply text-[13px] font-medium text-muted;
+  }
+  .link {
+    @apply font-medium text-ink underline decoration-edge underline-offset-4 transition hover:decoration-ink;
+  }
+  .num {
+    @apply tabular-nums;
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Lampka „na żywo”: rozchodzący się sygnał. */
+@keyframes signal {
+  0% { box-shadow: 0 0 0 0 rgba(255, 75, 43, 0.5); }
+  80%, 100% { box-shadow: 0 0 0 7px rgba(255, 75, 43, 0); }
+}
+.signal {
+  animation: signal 1.8s ease-out infinite;
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.page-enter {
+  animation: enter 0.28s ease-out both;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+.toast-enter {
+  animation: toast-in 0.22s ease-out both;
+}
+
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #e6e8ee 25%, #f1f2f6 50%, #e6e8ee 75%) 0 0 / 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+dialog.confirm::backdrop {
+  background: rgba(21, 22, 26, 0.38);
+}
+dialog.confirm[open] {
+  animation: toast-in 0.18s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal, .page-enter, .toast-enter, .skeleton, .animate-spin, dialog.confirm[open] {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
